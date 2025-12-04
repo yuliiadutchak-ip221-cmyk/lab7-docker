@@ -10,6 +10,24 @@ export const getAll = async (_req, res) => {
     const { rows } = await pool.query(
       'SELECT * FROM books ORDER BY id ASC'
     );
+    if (res.req.headers.accept?.includes('text/html')) {
+      const list = rows
+        .map(
+          (b) =>
+            `<li><strong>${b.title}</strong> — ${b.author}${
+              b.year ? ` (${b.year})` : ''
+            }</li>`
+        )
+        .join('');
+      return res.send(
+        `<html><body style="font-family:Arial,sans-serif;padding:32px;max-width:720px;margin:auto;line-height:1.6;background:#f7f7f8;color:#1f1f1f">
+          <h1 style="margin-top:0">Books</h1>
+          <p>Список із бази даних Supabase.</p>
+          <ul>${list || '<li>Немає записів</li>'}</ul>
+          <p><a href="/">← На головну</a></p>
+        </body></html>`
+      );
+    }
     return res.json(rows);
   } catch (error) {
     return handleError(res, error);
@@ -25,6 +43,21 @@ export const getOne = async (req, res) => {
     );
     if (!rows[0]) {
       return res.status(404).json({ message: 'Not found' });
+    }
+    if (res.req.headers.accept?.includes('text/html')) {
+      const b = rows[0];
+      return res.send(
+        `<html><body style="font-family:Arial,sans-serif;padding:32px;max-width:640px;margin:auto;line-height:1.6;background:#f7f7f8;color:#1f1f1f">
+          <h1 style="margin-top:0">${b.title}</h1>
+          <p><strong>Автор:</strong> ${b.author}</p>
+          ${
+            b.year
+              ? `<p><strong>Рік:</strong> ${b.year}</p>`
+              : '<p><em>Рік не вказано</em></p>'
+          }
+          <p><a href="/api/books">← До списку</a></p>
+        </body></html>`
+      );
     }
     return res.json(rows[0]);
   } catch (error) {
