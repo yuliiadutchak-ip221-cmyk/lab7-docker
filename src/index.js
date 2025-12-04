@@ -8,9 +8,15 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-app.get('/api/health', (_req, res) => {
-  res.json({ status: 'ok' });
-});
+const healthHandler = (_req, res) =>
+  res.json({ status: 'ok', time: Date.now() });
+
+app.get('/health', healthHandler);
+app.get('/api/health', healthHandler);
+
+app.get('/metrics', (_req, res) =>
+  res.type('text/plain').send('app_up 1')
+);
 
 app.use('/api/books', booksRouter);
 

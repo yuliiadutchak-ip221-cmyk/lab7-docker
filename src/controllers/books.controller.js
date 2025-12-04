@@ -38,7 +38,7 @@ export const create = async (req, res) => {
   if (!title || !author) {
     return res
       .status(400)
-      .json({ message: 'Поля "title" та "author" обов\'язкові' });
+      .json({ message: 'Fields "title" and "author" are required' });
   }
 
   try {
@@ -59,7 +59,7 @@ export const update = async (req, res) => {
   if (!title || !author) {
     return res
       .status(400)
-      .json({ message: 'Поля "title" та "author" обов\'язкові' });
+      .json({ message: 'Fields "title" and "author" are required' });
   }
 
   try {

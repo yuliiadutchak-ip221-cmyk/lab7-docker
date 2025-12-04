@@ -1,7 +1,7 @@
 {
-  "name": "lab3-express",
+  "name": "lab7-docker",
   "version": "1.0.0",
-  "description": "Lab 3 Express API powered by Supabase",
+  "description": "Lab 7 Express API powered by Supabase",
   "type": "module",
   "main": "src/index.js",
   "scripts": {
